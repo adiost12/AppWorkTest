@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from "react";
 import { useQuery } from "@tanstack/react-query";
 import { timezoneApi } from "../../../services/timezoneApi";
+import { useTimezoneStore } from "../../../store/timezoneStore";
 
 export function useClock() {
     const [time, setTime] =  useState(new Date());
@@ -11,15 +12,10 @@ export function useClock() {
         return () => clearInterval(timer);
     }, []);
 
-    const { data: timezones, isLoading } = useQuery({
-        queryKey: ["timezones"],
-        queryFn: async () => {
-            const timezones = timezoneApi.getTimezones();
-            return timezones;
-        }
-    });
+    const {selectedTimezone, setSelectedTimezone} = useTimezoneStore();
     return {
         time,
-        timezones,
+        selectedTimezone,
+        setSelectedTimezone
     };
 }
