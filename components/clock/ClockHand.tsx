@@ -1,5 +1,5 @@
 import React from "react";
-import {View} from "react-native";
+import {View, StyleSheet} from "react-native";
 
 type ClockHandProps = {
     angle: number;
@@ -13,8 +13,7 @@ function ClockHand({angle, length, width, color, clockRadius}: ClockHandProps) {
     // const offset = clockRadius * 0.2;
     return (
 
-        <View style={{
-            position: 'absolute',
+        <View style={[styles.clockHand, {
             width: width,
             height: length,
             backgroundColor: color,
@@ -23,9 +22,15 @@ function ClockHand({angle, length, width, color, clockRadius}: ClockHandProps) {
                 {rotate: `${angle}deg`},
             ],
             borderRadius: width / 2,
-            transformOrigin: 'bottom center',
-        }}/>
+        }]}/>
     );
 }
 
 export default ClockHand;
+
+const styles = StyleSheet.create({
+    clockHand: {
+        position: 'absolute',
+        transformOrigin: 'bottom center',
+    }
+})
