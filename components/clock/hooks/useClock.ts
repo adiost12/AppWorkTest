@@ -1,21 +1,33 @@
-import React, {useState, useEffect} from "react";
-import { useQuery } from "@tanstack/react-query";
-import { timezoneApi } from "../../../services/timezoneApi";
-import { useTimezoneStore } from "../../../store/timezoneStore";
+import {useState, useEffect} from "react";
+import { Timezone } from "../../../services/timezoneApi";
 
-export function useClock() {
-    const [time, setTime] =  useState(new Date());
+export function useClock(timezone?: Timezone) {
+    const [time, setTime] =  useState<string>(() => {
+        const formatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: timezone ? timezone.zoneName : 'UTC',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+        });
+        return formatter.format(new Date());
+    });
+
     useEffect(() => {
         const timer = setInterval(() => {
-            setTime(new Date());
-        }, 1000);
+            const formatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: timezone ? timezone.zoneName : 'UTC',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+        });
+            setTime(formatter.format(new Date()));
+        }, 100);
         return () => clearInterval(timer);
-    }, []);
+    }, [timezone]);
 
-    const {selectedTimezone, setSelectedTimezone} = useTimezoneStore();
     return {
         time,
-        selectedTimezone,
-        setSelectedTimezone
     };
 }

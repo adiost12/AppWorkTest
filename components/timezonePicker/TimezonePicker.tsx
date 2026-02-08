@@ -1,12 +1,12 @@
 import React, { useCallback } from "react";
 import {View, Modal, StyleSheet, Pressable, FlatList, Text} from "react-native";
 import { useTimezonePicker } from "./hooks/useTimzonePicker";
-import { TimeZone } from "../../services/timezoneApi";
+import { Timezone } from "../../services/timezoneApi";
 
 
 type TimezonePickerProps = {
     isOpen: boolean;
-    onSelect: (timezone: TimeZone) => void;
+    onSelect: (timezone: Timezone) => void;
     onClose: () => void;
 };
 
@@ -16,7 +16,7 @@ function TimezonePicker(props: TimezonePickerProps) {
   const { timezones } = useTimezonePicker();
 
   const handleTimezoneSelect = useCallback(
-    (timezone: TimeZone) => {
+    (timezone: Timezone) => {
       onSelect(timezone);
       onClose();
     },
@@ -24,7 +24,7 @@ function TimezonePicker(props: TimezonePickerProps) {
   );
 
   const renderItem = useCallback(
-    ({ item }: { item: TimeZone }) => {
+    ({ item }: { item: Timezone }) => {
       return (
         <Pressable
           key={item.countryCode}
@@ -33,12 +33,16 @@ function TimezonePicker(props: TimezonePickerProps) {
           ]}
           onPress={() => handleTimezoneSelect(item)}
         >
-          <Text style={styles.timezoneMenuItemText}>
-            {item.countryName}
-          </Text>
-          <Text style={styles.timezoneMenuItemText}>
-            {item.gmtOffset >= 0 ? `GMT+${item.gmtOffset / 3600}` : `GMT${item.gmtOffset / 3600}`}
-          </Text>
+            <View style={{flex: 3}}>
+                <Text style={styles.timezoneMenuItemText} numberOfLines={3} ellipsizeMode="tail">
+                    {item.countryName} ({item.zoneName})
+                </Text>
+            </View>
+            <View style={{flex: 1}}>
+                <Text style={styles.timezoneMenuItemText}>
+                    {item.gmtOffset >= 0 ? `GMT+${item.gmtOffset / 3600}` : `GMT${item.gmtOffset / 3600}`}
+                </Text>
+            </View>
         </Pressable>
       );
     },
@@ -115,8 +119,10 @@ const styles = StyleSheet.create({
         paddingVertical: 10,
         borderBottomWidth: 1,
         borderBottomColor: '#eee',
+        height: 60,
     },
     timezoneMenuItemText: {
         fontSize: 16,
+
     },
 });

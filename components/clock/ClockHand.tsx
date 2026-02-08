@@ -10,7 +10,6 @@ type ClockHandProps = {
 };
 
 function ClockHand({angle, length, width, color, clockRadius}: ClockHandProps) {
-    // const offset = clockRadius * 0.2;
     return (
 
         <View style={[styles.clockHand, {

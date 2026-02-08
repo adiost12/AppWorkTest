@@ -1,15 +1,17 @@
-import React, { useMemo, useState} from "react";
-import {View, StyleSheet, useWindowDimensions, Text, ViewStyle, Pressable} from "react-native";
+import React, { useMemo } from "react";
+import {View, StyleSheet, useWindowDimensions, ViewStyle} from "react-native";
 import ClockHand from "./ClockHand";
 import { useClock } from "./hooks/useClock";
-import TimezonePicker from "../timezonePicker/TimezonePicker";
+import { Timezone } from "../../services/timezoneApi";
 
-function Clock() {
-    const {time, selectedTimezone, setSelectedTimezone} = useClock();
-    const [isTimezonePickerOpen, setIsTimezonePickerOpen] = useState(false);
+type ClockProps = {
+    timezone?: Timezone;
+};
+
+function Clock({ timezone }: ClockProps) {
+    const { time } = useClock(timezone);
     const {width, height} = useWindowDimensions();
     const clockDiameter = Math.min(width, height) - 20;
-    const hoursOffset = selectedTimezone ? selectedTimezone.gmtOffset / 3600 : 0;
 
     const clockCircle = useMemo<ViewStyle>(() => {
         return {
@@ -25,32 +27,23 @@ function Clock() {
 
     return (
         <View style={[styles.clockContainer, {flexDirection: width > height ? 'row' : 'column'}]}>
-            <Pressable
-            onPress={() => setIsTimezonePickerOpen(true)}
-            style={styles.timeZonePickerButton}
-            >
-            <Text style={styles.timeZonePickerButtonText}>
-            {selectedTimezone ? selectedTimezone.countryName : 'Select a timezone'}
-            </Text>
-            </Pressable>
-            <TimezonePicker isOpen={isTimezonePickerOpen} onSelect={setSelectedTimezone} onClose={() => setIsTimezonePickerOpen(false) } />
             <View style={clockCircle}>  
                 <ClockHand
-                    angle={time.getUTCMinutes() * 6 + time.getUTCSeconds() * 0.1}
+                    angle={parseInt(time.split(':')[1], 10) * 6 + parseInt(time.split(':')[2], 10) * 0.1}
                     length={clockDiameter / 2 - 40}
                     width={4}
                     color="black"
                     clockRadius={clockDiameter / 2}
                 />
                 <ClockHand
-                    angle={((time.getUTCHours() + hoursOffset) % 12) * 30 + time.getUTCMinutes() * 0.5}
+                    angle={((parseInt(time.split(':')[0], 10)) % 12) * 30 + parseInt(time.split(':')[1], 10) * 0.5}
                     length={clockDiameter / 2 - 60}
                     width={6}
                     color="black"
                     clockRadius={clockDiameter / 2}
                 />
                 <ClockHand
-                    angle={time.getUTCSeconds() * 6}
+                    angle={parseInt(time.split(':')[2], 10) * 6}
                     length={clockDiameter / 2 - 20}
                     width={2}
                     color="red"
@@ -65,17 +58,7 @@ export default Clock;
 
 const styles = StyleSheet.create({
    clockContainer: {
-    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 40,
-    },
-    timeZonePickerButton: {
-        alignSelf: 'flex-start',
-        padding: 10,
-    },
-    timeZonePickerButtonText: {
-        fontSize: 16,
-        color: '#007AFF',
     },
 });

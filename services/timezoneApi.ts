@@ -6,7 +6,7 @@ const httpClient = axios.create({
     baseURL: API_URL,
 });
 
-export type TimeZone = {
+export type Timezone = {
     countryCode: string;
     countryName: string;
     zoneName: string;
@@ -15,7 +15,7 @@ export type TimeZone = {
 };
 
 export const timezoneApi = {
-    getTimezones: async () : Promise<TimeZone[]> => {
+    getTimezones: async () : Promise<Timezone[]> => {
         const response = await httpClient.get("list-time-zone", { params: { key: "YS0N5IEXMUDG", format: "json" } });
         return response.data.zones;
     }
