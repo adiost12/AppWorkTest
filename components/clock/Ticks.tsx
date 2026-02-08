@@ -5,12 +5,16 @@ type TicksProps = {
     clockRadius: number;
 };
 
+const TICKS_COUNT = 60;
+const HOUR_TICK_INTERVAL = 5;
+const TICKS_INTERVAL = 360 / TICKS_COUNT;
+
 const Ticks = React.memo(({clockRadius}: TicksProps) => {
     return (
         <View style={styles.ticksContainer}>
-            {[...Array(60)].map((_, i) => {
-                const angle = i * 6;
-                const isHourTick = i % 5 === 0;
+            {[...Array(TICKS_COUNT)].map((_, i) => {
+                const angle = i * TICKS_INTERVAL;
+                const isHourTick = i % HOUR_TICK_INTERVAL === 0;
                 const tickLength = isHourTick ? clockRadius / 20 : clockRadius / 30;
                 const tickWidth = isHourTick ? 3 : 1;
                 return (

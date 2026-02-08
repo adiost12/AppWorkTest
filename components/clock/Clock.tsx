@@ -34,14 +34,14 @@ function Clock({ timezone }: ClockProps) {
                     angle={minutesAngle}
                     length={clockDiameter / 2 - 40}
                     width={4}
-                    color="black"
+                    color="#000"
                     clockRadius={clockDiameter / 2}
                 />
                 <ClockHand
                     angle={hoursAngle}
                     length={clockDiameter / 2 - 60}
                     width={6}
-                    color="black"
+                    color="#000"
                     clockRadius={clockDiameter / 2}
                 />
                 <ClockHand
