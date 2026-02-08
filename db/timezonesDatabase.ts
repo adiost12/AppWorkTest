@@ -16,6 +16,8 @@ export async function initializeDatabase() {
         gmtOffset INTEGER,
         createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
       );
+
+      CREATE INDEX IF NOT EXISTS countryName_idx ON timezones (countryName);
     `);
   } catch (error) {
     console.error('Failed to create timezones table:', error);

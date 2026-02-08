@@ -7,7 +7,7 @@ type ClockState = {
     seconds: number;
 };
 
-const SECONDS_INTERVAL = 500;
+const SECONDS_INTERVAL = 1000;
 const DEGREES_PER_HOUR = 30;
 const DEGREES_PER_MINUTE = 6;
 const DEGREES_PER_SECOND = 6;
