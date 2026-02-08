@@ -15,9 +15,15 @@ export const useTimezonePicker = () => {
             } catch (error) {
                 console.error("Failed to load cached timezones:", error);
             }
-            const zones = await timezoneApi.getTimezones();
-            await saveTimezones(zones);
-            return zones.sort((a, b) => a.countryName.localeCompare(b.countryName));
+            try {
+                const zones = await timezoneApi.getTimezones();
+                await saveTimezones(zones);
+                return zones.sort((a, b) => a.countryName.localeCompare(b.countryName));
+            } catch (error) {
+                console.error("Failed to fetch timezones from API:", error);
+                return [];
+            }
+           
         },
     });
 
