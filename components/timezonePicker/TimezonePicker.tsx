@@ -11,6 +11,8 @@ type TimezonePickerProps = {
 };
 
 
+const ListEmptyComponent = () => <Text>No timezones available</Text>;
+
 function TimezonePicker(props: TimezonePickerProps) {
     const { isOpen, onSelect, onClose } = props;
     const { timezones } = useTimezonePicker();
@@ -49,36 +51,40 @@ function TimezonePicker(props: TimezonePickerProps) {
         [handleTimezoneSelect],
     );
 
-  return (
-    <Modal
-      visible={isOpen}
-      onRequestClose={onClose}
-      transparent
-      animationType="slide"
-      supportedOrientations={['portrait','landscape']}
-    >
-      <View style={styles.overlay}>
-        <View
-          style={styles.timezoneMenu}
+
+
+    return (
+        <Modal
+        visible={isOpen}
+        onRequestClose={onClose}
+        transparent
+        animationType="slide"
+        presentationStyle="overFullScreen"
+        supportedOrientations={['portrait','landscape']}
         >
-          <View style={styles.header}>
-            <Text style={styles.headerText}>
-              Choose Timezone
-            </Text>
-            <Pressable onPress={onClose} style={styles.closeButton}>
-              <Text style={styles.closeButtonText}>
-                ✕
-              </Text>
-            </Pressable>
-          </View>
-          <FlatList
-            data={timezones}
-            renderItem={renderItem}
-            keyExtractor={(item) => item.zoneName}
-          />
+        <View style={styles.overlay}>
+            <View
+            style={styles.timezoneMenu}
+            >
+            <View style={styles.header}>
+                <Text style={styles.headerText}>
+                Choose Timezone
+                </Text>
+                <Pressable onPress={onClose} style={styles.closeButton}>
+                <Text style={styles.closeButtonText}>
+                    ✕
+                </Text>
+                </Pressable>
+            </View>
+            <FlatList
+                data={timezones}
+                renderItem={renderItem}
+                keyExtractor={(item) => item.zoneName}
+                ListEmptyComponent={ListEmptyComponent}
+            />
+            </View>
         </View>
-      </View>
-    </Modal>
+        </Modal>
   );
 }
 

@@ -10,7 +10,7 @@ export async function saveTimezones(zones: Timezone[]) {
         zoneName, countryCode, countryName, gmtOffset
       ) VALUES (?, ?, ?, ?);
     `
-    Promise.all(zones.map(async zone => {
+    await Promise.all(zones.map(async zone => {
         return await tx.execute(sql, [
             zone.zoneName,
             zone.countryCode ?? null,
