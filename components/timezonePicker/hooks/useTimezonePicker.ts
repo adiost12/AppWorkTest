@@ -4,7 +4,7 @@ import { getAllTimezones, saveTimezones } from "../../../services/timezoneDBApi"
 
 
 export const useTimezonePicker = () => {
-    const { data: timezones, isLoading } = useQuery({
+    const { data: timezones, isLoading, error } = useQuery({
         queryKey: ["timezones"],
         queryFn: async () => {
             try {
@@ -12,15 +12,15 @@ export const useTimezonePicker = () => {
                 if (cachedTimezones.length > 0) {
                     return cachedTimezones;
                 }
-            } catch (error) {
-                console.error("Failed to load cached timezones:", error);
+            } catch (dbError) {
+                console.error("Failed to load cached timezones:", dbError);
             }
             try {
                 const zones = await timezoneApi.getTimezones();
                 await saveTimezones(zones);
                 return zones.sort((a, b) => a.countryName.localeCompare(b.countryName));
-            } catch (error) {
-                console.error("Failed to fetch timezones from API:", error);
+            } catch (apiError) {
+                console.error("Failed to fetch timezones from API:", apiError);
                 return [];
             }
            
@@ -30,5 +30,6 @@ export const useTimezonePicker = () => {
     return {
         timezones,
         isLoading,
+        error,
     };
 }

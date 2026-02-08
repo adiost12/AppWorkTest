@@ -3,6 +3,7 @@ import {View, StyleSheet, useWindowDimensions, ViewStyle} from "react-native";
 import ClockHand from "./ClockHand";
 import { useClock } from "./hooks/useClock";
 import { Timezone } from "../../services/timezoneApi";
+import Ticks from "./Ticks";
 
 type ClockProps = {
     timezone?: Timezone;
@@ -28,6 +29,7 @@ function Clock({ timezone }: ClockProps) {
     return (
         <View style={styles.clockContainer}>
             <View style={clockCircle}>  
+                <Ticks clockRadius={clockDiameter / 2 - 10} />
                 <ClockHand
                     angle={minutesAngle}
                     length={clockDiameter / 2 - 40}

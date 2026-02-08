@@ -15,7 +15,7 @@ const ListEmptyComponent = () => <Text>No timezones available</Text>;
 
 function TimezonePicker(props: TimezonePickerProps) {
     const { isOpen, onSelect, onClose } = props;
-    const { timezones } = useTimezonePicker();
+    const { timezones, error } = useTimezonePicker();
 
     const handleTimezoneSelect = useCallback(
         (timezone: Timezone) => {
@@ -51,7 +51,29 @@ function TimezonePicker(props: TimezonePickerProps) {
         [handleTimezoneSelect],
     );
 
-
+    if (error) {
+        return (
+            <Modal
+            visible={isOpen}
+            onRequestClose={onClose}
+            transparent
+            animationType="slide"
+            presentationStyle="overFullScreen"
+            supportedOrientations={['portrait','landscape']}
+            >
+                <View style={styles.overlay}>
+                    <View style={styles.error}>
+                        <Text style={styles.headerText}>Failed to load timezones</Text>
+                        <Pressable onPress={onClose} style={styles.closeButton}>
+                            <Text style={styles.closeButtonText}>
+                                ✕
+                            </Text>
+                        </Pressable>
+                    </View>
+                </View>
+            </Modal>
+        );
+    }
 
     return (
         <Modal
@@ -140,4 +162,10 @@ const styles = StyleSheet.create({
         fontSize: 16,
 
     },
+    error: {
+        backgroundColor: '#eee',
+        borderRadius: 10,
+        padding: 20,
+        flexDirection: 'row',
+    }
 });
