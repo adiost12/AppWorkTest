@@ -6,7 +6,7 @@
  */
 
 import React, { useEffect } from 'react';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import { StatusBar, StyleSheet, View } from 'react-native';
 import {
   SafeAreaProvider,
 } from 'react-native-safe-area-context';
@@ -15,7 +15,6 @@ import { initializeDatabase } from './db/timezonesDatabase';
 import { ClockScreen } from './screens/clockScreen/ClockScreen';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
   const queryClient = new QueryClient();
 
   useEffect(() => {
@@ -33,7 +32,7 @@ function App() {
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      <StatusBar barStyle="dark-content" />
       <AppContent />
       </QueryClientProvider>
     </SafeAreaProvider>
@@ -52,6 +51,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
+    padding: 20,
   },
 });
 

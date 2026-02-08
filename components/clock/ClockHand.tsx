@@ -9,7 +9,7 @@ type ClockHandProps = {
     clockRadius: number;
 };
 
-function ClockHand({angle, length, width, color, clockRadius}: ClockHandProps) {
+const ClockHand = React.memo(({angle, length, width, color, clockRadius}: ClockHandProps) => {
     return (
 
         <View style={[styles.clockHand, {
@@ -23,7 +23,7 @@ function ClockHand({angle, length, width, color, clockRadius}: ClockHandProps) {
             borderRadius: width / 2,
         }]}/>
     );
-}
+});
 
 export default ClockHand;
 

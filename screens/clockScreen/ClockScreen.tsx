@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     },
     timeZonePickerButton: {
         alignSelf: 'flex-start',
-        padding: 10,
+        padding: 30,
     },
     timeZonePickerButtonText: {
         fontSize: 16,

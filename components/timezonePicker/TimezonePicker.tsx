@@ -1,6 +1,6 @@
 import React, { useCallback } from "react";
 import {View, Modal, StyleSheet, Pressable, FlatList, Text} from "react-native";
-import { useTimezonePicker } from "./hooks/useTimzonePicker";
+import { useTimezonePicker } from "./hooks/useTimezonePicker";
 import { Timezone } from "../../services/timezoneApi";
 
 
@@ -23,31 +23,31 @@ function TimezonePicker(props: TimezonePickerProps) {
         [onSelect, onClose],
     );
 
-  const renderItem = useCallback(
-    ({ item }: { item: Timezone }) => {
-      return (
-        <Pressable
-          key={item.countryCode}
-          style={[
-            styles.timezoneMenuItem,
-          ]}
-          onPress={() => handleTimezoneSelect(item)}
-        >
-            <View style={styles.timezoneMenuItemCountry}>
-                <Text style={styles.timezoneMenuItemText} numberOfLines={3} ellipsizeMode="tail">
-                    {item.countryName} ({item.zoneName})
-                </Text>
-            </View>
-            <View style={styles.timezoneItemOffset}>
-                <Text style={styles.timezoneMenuItemText}>
-                    {item.gmtOffset >= 0 ? `GMT+${item.gmtOffset / 3600}` : `GMT${item.gmtOffset / 3600}`}
-                </Text>
-            </View>
-        </Pressable>
-      );
-    },
-    [handleTimezoneSelect],
-  );
+    const renderItem = useCallback(
+        ({ item }: { item: Timezone }) => {
+        return (
+            <Pressable
+            key={item.countryCode}
+            style={[
+                styles.timezoneMenuItem,
+            ]}
+            onPress={() => handleTimezoneSelect(item)}
+            >
+                <View style={styles.timezoneMenuItemCountry}>
+                    <Text style={styles.timezoneMenuItemText} numberOfLines={3} ellipsizeMode="tail">
+                        {item.countryName} ({item.zoneName})
+                    </Text>
+                </View>
+                <View style={styles.timezoneItemOffset}>
+                    <Text style={styles.timezoneMenuItemText}>
+                        {item.gmtOffset >= 0 ? `GMT+${item.gmtOffset / 3600}` : `GMT${item.gmtOffset / 3600}`}
+                    </Text>
+                </View>
+            </Pressable>
+        );
+        },
+        [handleTimezoneSelect],
+    );
 
   return (
     <Modal
@@ -55,6 +55,7 @@ function TimezonePicker(props: TimezonePickerProps) {
       onRequestClose={onClose}
       transparent
       animationType="slide"
+      supportedOrientations={['portrait','landscape']}
     >
       <View style={styles.overlay}>
         <View
@@ -62,7 +63,7 @@ function TimezonePicker(props: TimezonePickerProps) {
         >
           <View style={styles.header}>
             <Text style={styles.headerText}>
-              Filter by Timezone
+              Choose Timezone
             </Text>
             <Pressable onPress={onClose} style={styles.closeButton}>
               <Text style={styles.closeButtonText}>
@@ -73,6 +74,7 @@ function TimezonePicker(props: TimezonePickerProps) {
           <FlatList
             data={timezones}
             renderItem={renderItem}
+            keyExtractor={(item) => item.zoneName}
           />
         </View>
       </View>

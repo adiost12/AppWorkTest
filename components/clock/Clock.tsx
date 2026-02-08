@@ -9,7 +9,7 @@ type ClockProps = {
 };
 
 function Clock({ timezone }: ClockProps) {
-    const { time } = useClock(timezone);
+    const { hoursAngle, minutesAngle, secondsAngle } = useClock(timezone);
     const {width, height} = useWindowDimensions();
     const clockDiameter = Math.min(width, height) - 20;
 
@@ -29,21 +29,21 @@ function Clock({ timezone }: ClockProps) {
         <View style={styles.clockContainer}>
             <View style={clockCircle}>  
                 <ClockHand
-                    angle={parseInt(time.split(':')[1], 10) * 6 + parseInt(time.split(':')[2], 10) * 0.1}
+                    angle={minutesAngle}
                     length={clockDiameter / 2 - 40}
                     width={4}
                     color="black"
                     clockRadius={clockDiameter / 2}
                 />
                 <ClockHand
-                    angle={((parseInt(time.split(':')[0], 10)) % 12) * 30 + parseInt(time.split(':')[1], 10) * 0.5}
+                    angle={hoursAngle}
                     length={clockDiameter / 2 - 60}
                     width={6}
                     color="black"
                     clockRadius={clockDiameter / 2}
                 />
                 <ClockHand
-                    angle={parseInt(time.split(':')[2], 10) * 6}
+                    angle={secondsAngle}
                     length={clockDiameter / 2 - 20}
                     width={2}
                     color="red"
