@@ -26,7 +26,7 @@ function Clock({ timezone }: ClockProps) {
     }, [clockDiameter]);
 
     return (
-        <View style={[styles.clockContainer, {flexDirection: width > height ? 'row' : 'column'}]}>
+        <View style={styles.clockContainer}>
             <View style={clockCircle}>  
                 <ClockHand
                     angle={parseInt(time.split(':')[1], 10) * 6 + parseInt(time.split(':')[2], 10) * 0.1}

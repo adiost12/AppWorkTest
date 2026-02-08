@@ -1,19 +1,25 @@
 import React from "react";
-import {View, StyleSheet, Pressable, Text} from "react-native";
+import {View, StyleSheet, Pressable, Text, useWindowDimensions} from "react-native";
 import Clock from "../../components/clock/Clock";
 import { useClockScreen } from "./hooks/useClockScreen";
 import TimezonePicker from "../../components/timezonePicker/TimezonePicker";
 
 export function ClockScreen() {
     const {selectedTimezone, setSelectedTimezone, hydrated, isTimezonePickerOpen, setIsTimezonePickerOpen} = useClockScreen();
+    const {width, height} = useWindowDimensions();
     
     if (!hydrated) {
         return (
             null
         );
     }
+    const containerStyle = [
+        styles.container,
+        width > height ? styles.row : styles.column,
+    ];
+
     return (
-        <View style={styles.container}>
+        <View style={containerStyle}>
             <Pressable
                 onPress={() => setIsTimezonePickerOpen(true)}
                 style={styles.timeZonePickerButton}
@@ -33,6 +39,12 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
+    },
+    row: {
+        flexDirection: 'row',
+    },
+    column: {
+        flexDirection: 'column',
     },
     timeZonePickerButton: {
         alignSelf: 'flex-start',

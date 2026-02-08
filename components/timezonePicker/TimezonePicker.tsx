@@ -13,15 +13,15 @@ type TimezonePickerProps = {
 
 function TimezonePicker(props: TimezonePickerProps) {
     const { isOpen, onSelect, onClose } = props;
-  const { timezones } = useTimezonePicker();
+    const { timezones } = useTimezonePicker();
 
-  const handleTimezoneSelect = useCallback(
-    (timezone: Timezone) => {
-      onSelect(timezone);
-      onClose();
-    },
-    [onSelect, onClose],
-  );
+    const handleTimezoneSelect = useCallback(
+        (timezone: Timezone) => {
+        onSelect(timezone);
+        onClose();
+        },
+        [onSelect, onClose],
+    );
 
   const renderItem = useCallback(
     ({ item }: { item: Timezone }) => {
@@ -33,12 +33,12 @@ function TimezonePicker(props: TimezonePickerProps) {
           ]}
           onPress={() => handleTimezoneSelect(item)}
         >
-            <View style={{flex: 3}}>
+            <View style={styles.timezoneMenuItemCountry}>
                 <Text style={styles.timezoneMenuItemText} numberOfLines={3} ellipsizeMode="tail">
                     {item.countryName} ({item.zoneName})
                 </Text>
             </View>
-            <View style={{flex: 1}}>
+            <View style={styles.timezoneItemOffset}>
                 <Text style={styles.timezoneMenuItemText}>
                     {item.gmtOffset >= 0 ? `GMT+${item.gmtOffset / 3600}` : `GMT${item.gmtOffset / 3600}`}
                 </Text>
@@ -120,6 +120,13 @@ const styles = StyleSheet.create({
         borderBottomWidth: 1,
         borderBottomColor: '#eee',
         height: 60,
+    },
+    timezoneMenuItemCountry: {
+        flex: 3,
+    },
+    timezoneItemOffset: {
+        flex: 1,
+        textAlign: 'right',
     },
     timezoneMenuItemText: {
         fontSize: 16,

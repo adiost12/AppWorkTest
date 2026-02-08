@@ -9,7 +9,6 @@ export const useTimezonePicker = () => {
         queryFn: async () => {
             try {
                 const cachedTimezones = await getAllTimezones();
-                console.log("Cached timezones:", cachedTimezones);
                 if (cachedTimezones.length > 0) {
                     return cachedTimezones;
                 }
@@ -18,7 +17,7 @@ export const useTimezonePicker = () => {
             }
             const zones = await timezoneApi.getTimezones();
             await saveTimezones(zones);
-            return await getAllTimezones();
+            return zones.sort((a, b) => a.countryName.localeCompare(b.countryName));
         },
     });
 
